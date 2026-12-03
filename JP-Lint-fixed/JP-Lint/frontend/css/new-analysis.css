@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #111c35;
+    color: white;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+    color: #aab5ca;
+    font-size: 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a,
+.sidebar-bottom a {
+    text-decoration: none;
+    color: #b9c4d8;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #263858;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.top-header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.top-header p {
+    color: #7b8496;
+    font-size: 14px;
+}
+
+.user-info {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Analysis Form Container */
+.analysis-container {
+    background: white;
+    max-width: 850px;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(20, 35, 65, 0.06);
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #7b8496;
+    font-size: 14px;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.form-group input[type="text"],
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #536dfe;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed #c8d0df;
+    background: #f9faff;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 35px;
+    color: #536dfe;
+    margin-bottom: 10px;
+}
+
+.upload-area h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.upload-area p {
+    font-size: 13px;
+    color: #7b8496;
+    margin-bottom: 20px;
+}
+
+.upload-area input[type="file"] {
+    max-width: 100%;
+}
+
+/* File List */
+#file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.empty-message {
+    color: #929bad;
+    font-size: 13px;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f7fb;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.remove-file {
+    border: none;
+    background: none;
+    color: #e04444;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Button */
+#start-analysis {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #536dfe;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#start-analysis:hover {
+    background: #4058e8;
+}
+
+#analysis-message {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .analysis-container {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 550px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+}

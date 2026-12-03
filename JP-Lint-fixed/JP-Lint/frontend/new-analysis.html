@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Analysis | JP-Lint</title>
+    <link rel="stylesheet" href="css/new-analysis.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">JP-Lint</h2>
+            <p class="sidebar-subtitle">Code Quality Analyzer</p>
+
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="new-analysis.html" class="active">New Analysis</a>
+                <a href="analysis-history.html" id="projects-link">My Projects</a>
+                <a href="analysis-report.html" id="reports-link">Reports</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" id="logout-button">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <h1>New Analysis</h1>
+                    <p>Upload your complete project or individual source code files.</p>
+                </div>
+
+                <div class="user-info">
+                    <span id="user-name">User</span>
+                </div>
+            </header>
+
+            <section class="analysis-container">
+
+                <div class="section-heading">
+                    <h2>Analyze Your Code</h2>
+                    <p>Provide your project details to get started.</p>
+                </div>
+
+                <form id="analysis-form" enctype="multipart/form-data">
+
+                    <!-- Project Name -->
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input
+                            type="text"
+                            id="project-name"
+                            placeholder="Enter your project name"
+                            required
+                        >
+                    </div>
+
+                    <!-- Language -->
+                    <div class="form-group">
+                        <label for="language">Programming Language</label>
+
+                        <select id="language" required>
+                            <option value="">Select Language</option>
+                            <option value="Java">Java</option>
+                            <option value="Python">Python</option>
+                            <option value="Both">Both (Java + Python)</option>
+                        </select>
+
+                        <small>
+                            Select Both if your project contains Java and Python code.
+                        </small>
+                    </div>
+
+                    <!-- Upload Options -->
+                    <div class="form-group">
+                        <label>Upload Your Project</label>
+
+                        <div class="upload-area">
+
+                            <div class="upload-icon">↑</div>
+
+                            <h3>Upload Complete Project</h3>
+
+                            <p>
+                                Select your project ZIP file containing folders
+                                and source code.
+                            </p>
+
+                            <input
+                                type="file"
+                                id="code-files"
+                                accept=".java,.py,.zip"
+                                multiple
+                            >
+
+                            <small>
+                                Supported: .java, .py and .zip files
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <!-- Uploaded Files -->
+                    <div class="form-group">
+                        <label>Selected Files</label>
+
+                        <div id="file-list">
+                            <p class="empty-message">
+                                No files selected yet.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Information -->
+                    <div class="form-group">
+                        <p>
+                            <strong>Note:</strong>
+                            For a complete project, upload a ZIP file.
+                            JP-Lint will identify Java and Python source files
+                            according to your language selection.
+                        </p>
+                    </div>
+
+                    <!-- Start Button -->
+                    <button type="submit" id="start-analysis">
+                        Start Code Analysis
+                    </button>
+
+                    <p id="analysis-message"></p>
+
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/new-analysis.js"></script>
+
+</body>
+</html>

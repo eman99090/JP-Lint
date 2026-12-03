@@ -1,0 +1,243 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8f7fc;
+}
+
+.auth-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* LEFT BRAND PANEL */
+
+.brand-panel {
+    width: 36%;
+    background: #0b1429;
+    color: white;
+    padding: 35px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    background: #1764e8;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.brand h2 {
+    font-size: 17px;
+}
+
+.brand p {
+    font-size: 10px;
+    color: #b7c1d6;
+    margin-top: 4px;
+}
+
+.brand-message {
+    margin-top: -40px;
+}
+
+.brand-message h1 {
+    font-size: 25px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.brand-message p {
+    font-size: 12px;
+    color: #c0c9dc;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+.brand-footer {
+    font-size: 10px;
+    color: #9daac2;
+}
+
+/* RIGHT FORM PANEL */
+
+.form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    position: relative;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    border: 1px solid #e6e6ef;
+    border-radius: 9px;
+    padding: 32px;
+    box-shadow: 0 5px 20px rgba(20, 30, 60, 0.04);
+}
+
+.form-card h2 {
+    color: #10182d;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777d8b;
+    font-size: 12px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form > label {
+    color: #202b40;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+form input:not([type="checkbox"]) {
+    height: 42px;
+    border: 1px solid #dfe2eb;
+    border-radius: 5px;
+    padding: 0 12px;
+    margin-bottom: 18px;
+    outline: none;
+    font-size: 12px;
+    width: 100%;
+}
+
+form input:focus {
+    border-color: #1764e8;
+    box-shadow: 0 0 0 2px rgba(23, 100, 232, 0.08);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 22px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #555d6c;
+}
+
+a {
+    color: #1764e8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button {
+    height: 43px;
+    border: none;
+    border-radius: 5px;
+    background: #1559dc;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1048b8;
+}
+
+.switch-text {
+    text-align: center;
+    color: #777d8b;
+    font-size: 11px;
+    margin-top: 23px;
+}
+
+.switch-text a {
+    font-weight: 600;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    position: absolute;
+    bottom: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #1764e8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+    .auth-container {
+        flex-direction: column;
+    }
+
+    .brand-panel {
+        width: 100%;
+        min-height: 190px;
+        padding: 22px;
+    }
+
+    .brand-message {
+        margin: 25px 0;
+    }
+
+    .brand-message h1 {
+        font-size: 20px;
+    }
+
+    .brand-footer {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 25px 15px;
+    }
+
+    .form-card {
+        padding: 25px 20px;
+    }
+
+    .message {
+        position: static;
+        margin-top: 15px;
+    }
+}

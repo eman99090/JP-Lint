@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automatic Refactoring | JP-Lint</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "navy-shell": "#0B1326",
+                        "navy-elevated": "#131B2E",
+                        "navy-border": "#222A3D",
+                        "on-navy": "#EEF0FF",
+                        "on-navy-muted": "#A3ABC4",
+
+                        "success": "#15803D",
+                        "success-container": "#DCFCE7",
+                        "on-success-container": "#14532D",
+
+                        "light-primary": "#004AC6",
+                        "light-secondary": "#712AE2",
+
+                        "light-surface": "#FAF8FF",
+                        "light-surface-container-lowest": "#FFFFFF",
+                        "light-surface-container-low": "#F2F3FF",
+                        "light-outline-variant": "#C3C6D7",
+
+                        "light-on-surface": "#131B2E",
+                        "light-on-surface-variant": "#434655"
+                    },
+
+                    fontFamily: {
+                        display: ["Alata", "sans-serif"],
+                        headline: ["Alata", "sans-serif"],
+                        title: ["Instrument Sans", "sans-serif"],
+                        body: ["Instrument Sans", "sans-serif"],
+                        label: ["Instrument Sans", "sans-serif"],
+                        code: ["Source Code Pro", "monospace"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Instrument Sans", sans-serif;
+        }
+
+        .material-symbols-outlined {
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        .code-line {
+            display: flex;
+            gap: 16px;
+            padding: 4px 8px;
+            white-space: pre;
+            min-width: max-content;
+        }
+
+        .line-number {
+            width: 24px;
+            text-align: right;
+            color: #A3ABC4;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .removed-line {
+            background: rgba(186, 26, 26, 0.2);
+            border-left: 2px solid #FFB4AB;
+        }
+
+        .added-line {
+            background: rgba(21, 128, 61, 0.25);
+            border-left: 2px solid #15803D;
+        }
+    </style>
+</head>
+
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar"
+        class="hidden lg:flex w-64 shrink-0 bg-navy-shell text-on-navy border-r border-navy-border flex-col justify-between min-h-screen">
+
+        <div class="p-6 flex flex-col gap-10">
+
+            <!-- Logo -->
+            <a href="dashboard.html" class="flex items-center gap-3">
+
+                <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">code_blocks</span>
+                </div>
+
+                <div>
+                    <span class="font-headline text-lg block">JP-Lint</span>
+                    <span class="text-xs text-on-navy-muted block">
+                        Code Smell Analyzer
+                    </span>
+                </div>
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-col gap-2">
+
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded text-on-navy-muted hover:bg-navy-elevated">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+
+                <a href="new-analysis.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded text-on-navy-muted hover:bg-navy-elevated">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    New Analysis
+                </a>
+
+                <a href="analysis-results.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded bg-light-primary text-white">
+                    <span class="material-symbols-outlined">analytics</span>
+                    Analysis Results
+                </a>
+
+                <a href="analysis-history.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded text-on-navy-muted hover:bg-navy-elevated">
+                    <span class="material-symbols-outlined">history</span>
+                    Analysis History
+                </a>
+
+                <a href="analysis-report.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded text-on-navy-muted hover:bg-navy-elevated">
+                    <span class="material-symbols-outlined">assessment</span>
+                    Reports
+                </a>
+
+                <a href="ProfileSettings.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded text-on-navy-muted hover:bg-navy-elevated">
+                    <span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- User Profile -->
+        <div class="p-5 border-t border-navy-border">
+
+            <div class="flex items-center gap-3">
+
+                <div id="user-avatar"
+                    class="w-10 h-10 rounded-full bg-light-secondary text-white flex items-center justify-center font-semibold">
+                    U
+                </div>
+
+                <div class="min-w-0">
+                    <span id="sidebar-user"
+                        class="block font-semibold truncate">
+                        User
+                    </span>
+
+                    <span class="text-xs text-on-navy-muted">
+                        Profile & Account
+                    </span>
+                </div>
+
+            </div>
+
+            <button id="logout-button"
+                class="mt-4 text-sm text-on-navy-muted hover:text-white">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-20 bg-white border-b border-light-outline-variant px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+
+            <div class="flex items-center gap-4">
+
+                <button type="button"
+                    id="menu-button"
+                    aria-label="Toggle navigation"
+                    class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant">
+
+                    <span class="material-symbols-outlined">menu</span>
+
+                </button>
+
+                <a href="analysis-results.html"
+                    class="inline-flex items-center gap-2 text-light-on-surface-variant hover:text-light-on-surface">
+
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span>Results</span>
+
+                </a>
+
+                <h1 class="font-headline text-xl">
+                    Automatic Refactoring
+                </h1>
+
+            </div>
+
+            <div class="flex items-center gap-2">
+
+                <a href="analysis-results.html"
+                    class="px-4 py-2 rounded border border-light-outline-variant bg-white text-sm font-semibold hover:bg-light-surface-container-low">
+
+                    Back to Results
+
+                </a>
+
+                <button id="apply-btn"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-5 py-2 rounded bg-light-primary text-white font-semibold text-sm hover:bg-blue-800 transition">
+
+                    <span class="material-symbols-outlined">auto_fix_high</span>
+                    Apply Refactoring
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+
+            <!-- Status Banner -->
+            <section id="refactor-status"
+                class="rounded-lg border border-light-outline-variant bg-light-surface-container-low px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+
+                <div class="flex items-center gap-3">
+
+                    <span class="material-symbols-outlined text-light-primary text-2xl">
+                        verified
+                    </span>
+
+                    <div>
+
+                        <h2 class="font-semibold text-base">
+                            Safe AST Transformation Ready
+                        </h2>
+
+                        <p class="text-sm text-light-on-surface-variant mt-1">
+                            Redundant Local Variable in InvoiceCalculator.java (Lines 66–68)
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span id="status-pill"
+                    class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">
+
+                    Pending Apply
+
+                </span>
+
+            </section>
+
+
+            <!-- Before and After Code -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+
+                <!-- Before Code -->
+                <article class="bg-navy-shell border border-navy-border rounded-lg overflow-hidden">
+
+                    <header class="px-5 py-4 bg-navy-elevated border-b border-navy-border flex items-center justify-between">
+
+                        <span class="font-code text-sm text-on-navy">
+                            Before — InvoiceCalculator.java
+                        </span>
+
+                        <span class="px-3 py-1 rounded bg-red-100 text-red-800 text-xs font-semibold">
+                            -3 lines
+                        </span>
+
+                    </header>
+
+                    <div class="p-5 font-code text-sm text-on-navy overflow-x-auto">
+
+                        <div class="code-line">
+                            <span class="line-number">63</span>
+                            <span><span class="text-purple-300">public double</span> <span class="text-blue-300">calculateNetTotal</span>(Order order) {</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">64</span>
+                            <span>    <span class="text-purple-300">double</span> baseAmount = order.getSubtotal();</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">65</span>
+                            <span>    <span class="text-purple-300">double</span> taxRate = order.getRegionTaxRate();</span>
+                        </div>
+
+                        <div class="code-line removed-line">
+                            <span class="line-number text-red-300">-</span>
+                            <span>    <span class="text-purple-300">double</span> computedTotal = baseAmount * (1.0 + taxRate);</span>
+                        </div>
+
+                        <div class="code-line removed-line">
+                            <span class="line-number text-red-300">-</span>
+                            <span>    <span class="text-purple-300">double</span> finalPayable = computedTotal;</span>
+                        </div>
+
+                        <div class="code-line removed-line">
+                            <span class="line-number text-red-300">-</span>
+                            <span>    <span class="text-purple-300">return</span> finalPayable;</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">69</span>
+                            <span>}</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- After Code -->
+                <article class="bg-navy-shell border border-navy-border rounded-lg overflow-hidden">
+
+                    <header class="px-5 py-4 bg-navy-elevated border-b border-navy-border flex items-center justify-between">
+
+                        <span class="font-code text-sm text-on-navy">
+                            After — InvoiceCalculator.java
+                        </span>
+
+                        <span class="px-3 py-1 rounded bg-green-100 text-green-800 text-xs font-semibold">
+                            +1 line
+                        </span>
+
+                    </header>
+
+                    <div class="p-5 font-code text-sm text-on-navy overflow-x-auto">
+
+                        <div class="code-line">
+                            <span class="line-number">63</span>
+                            <span><span class="text-purple-300">public double</span> <span class="text-blue-300">calculateNetTotal</span>(Order order) {</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">64</span>
+                            <span>    <span class="text-purple-300">double</span> baseAmount = order.getSubtotal();</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">65</span>
+                            <span>    <span class="text-purple-300">double</span> taxRate = order.getRegionTaxRate();</span>
+                        </div>
+
+                        <div class="code-line added-line">
+                            <span class="line-number text-green-300">+</span>
+                            <span>    <span class="text-purple-300">return</span> baseAmount * (1.0 + taxRate);</span>
+                        </div>
+
+                        <div class="code-line">
+                            <span class="line-number">67</span>
+                            <span>}</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- Information Section -->
+            <section class="bg-white border border-light-outline-variant rounded-lg p-6">
+
+                <h2 class="font-semibold text-lg mb-3">
+                    Refactoring Information
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+                    <div>
+                        <p class="text-xs text-light-on-surface-variant">
+                            Code Smell
+                        </p>
+                        <p class="font-semibold mt-1">
+                            Redundant Local Variable
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-light-on-surface-variant">
+                            Refactoring Technique
+                        </p>
+                        <p class="font-semibold mt-1">
+                            Inline Variable
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-light-on-surface-variant">
+                            Programming Language
+                        </p>
+                        <p id="refactor-language" class="font-semibold mt-1">
+                            Java
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="js/automatic-refactoring.js"></script>
+
+</body>
+</html>

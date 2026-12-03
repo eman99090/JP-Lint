@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JP-Lint | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">JP</div>
+
+                <div>
+                    <h2>JP-Lint</h2>
+                    <small>Code Analysis Platform</small>
+                </div>
+            </div>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" id="new-analysis-link">
+                    <span>＋</span> New Analysis
+                </a>
+
+                <a href="analysis-history.html" id="projects-link">
+                    <span>▤</span> My Projects
+                </a>
+
+                <a href="analysis-report.html" id="reports-link">
+                    <span>▧</span> Reports
+                </a>
+
+                <!-- SETTINGS -->
+                <a href="ProfileSettings.html">
+                    <span>⚙</span> Settings
+                </a>
+
+            </nav>
+
+            <!-- LOGOUT -->
+            <div class="sidebar-bottom">
+
+                <a href="#" id="logout-button">
+                    <span>↪</span> Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Overview of your code quality and analysis.</p>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="profile-avatar" id="user-avatar">
+                        U
+                    </div>
+
+                    <div>
+                        <strong id="user-name">User</strong>
+                        <small>Developer</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>
+                        Welcome back,
+                        <span id="welcome-name">Developer</span>!
+                    </h2>
+
+                    <p>Ready to improve your code quality today?</p>
+                </div>
+
+                <button id="new-analysis-button">
+                    + New Analysis
+                </button>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">▤</div>
+
+                    <p>Total Projects</p>
+
+                    <h2 id="total-projects">0</h2>
+
+                    <small>Your analyzed projects</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">⚠</div>
+
+                    <p>Code Smells Detected</p>
+
+                    <h2 id="total-smells">0</h2>
+
+                    <small>Issues found in your code</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">✓</div>
+
+                    <p>Auto Refactored</p>
+
+                    <h2 id="total-refactored">0</h2>
+
+                    <small>Issues automatically fixed</small>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">◉</div>
+
+                    <p>Refactoring Eligibility</p>
+
+                    <h2 id="eligibility">0%</h2>
+
+                    <small>Eligible for automatic fixing</small>
+
+                </div>
+
+            </section>
+
+            <!-- CHARTS -->
+            <section class="charts-grid">
+
+                <!-- CODE SMELL OVERVIEW -->
+                <div class="dashboard-card">
+
+                    <h3>Code Smell Overview</h3>
+
+                    <p class="card-description">
+                        Distribution of detected code smells
+                    </p>
+
+                    <div class="chart-placeholder">
+
+                        <div class="donut-chart"></div>
+
+                        <p>No analysis data available yet</p>
+
+                    </div>
+
+                </div>
+
+                <!-- REFACTORING ELIGIBILITY -->
+                <div class="dashboard-card">
+
+                    <h3>Refactoring Eligibility</h3>
+
+                    <p class="card-description">
+                        Automatic vs suggestion-based fixes
+                    </p>
+
+                    <div class="eligibility-chart">
+
+                        <div class="chart-bar">
+
+                            <div class="bar-label">
+                                <span>Automatic Refactoring</span>
+                                <strong>0%</strong>
+                            </div>
+
+                            <div class="bar-track">
+                                <div class="bar-fill automatic"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-bar">
+
+                            <div class="bar-label">
+                                <span>Suggestions Only</span>
+                                <strong>0%</strong>
+                            </div>
+
+                            <div class="bar-track">
+                                <div class="bar-fill suggestions"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT PROJECTS -->
+            <section class="dashboard-card recent-projects">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h3>Recent Projects</h3>
+
+                        <p class="card-description">
+                            Your latest code analysis projects
+                        </p>
+                    </div>
+
+                    <button class="secondary-button" id="view-projects">
+                        View All
+                    </button>
+
+                </div>
+
+                <!-- PROJECTS TABLE -->
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Language</th>
+                                <th>Code Smells</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="projects-table">
+
+                            <tr>
+                                <td colspan="5" class="empty-row">
+                                    No projects analyzed yet.
+                                    Start your first analysis!
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                JP-Lint © 2026 | Intelligent Code Analysis Platform
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

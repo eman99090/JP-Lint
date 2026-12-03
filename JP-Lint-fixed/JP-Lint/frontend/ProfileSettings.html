@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile and Settings — JP-Lint</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-shell': '#0B1326',
+                        'navy-elevated': '#131B2E',
+                        'navy-border': '#222A3D',
+                        'on-navy': '#EEF0FF',
+                        'on-navy-muted': '#A3ABC4',
+                        'success': '#15803D',
+                        'success-container': '#DCFCE7',
+                        'on-success-container': '#14532D',
+                        'light-primary': '#004AC6',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#2563EB',
+                        'light-secondary': '#712AE2',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-background': '#FAF8FF',
+                        'light-surface': '#FAF8FF',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#F2F3FF',
+                        'light-surface-container': '#EAEDFF',
+                        'light-on-surface': '#131B2E',
+                        'light-on-surface-variant': '#434655',
+                        'light-outline': '#737686',
+                        'light-outline-variant': '#C3C6D7',
+                        'light-error': '#BA1A1A',
+                        'light-error-container': '#FFDAD6'
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        'full': '9999px'
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px'
+                    },
+                    fontFamily: {
+                        'display': ['Alata', 'sans-serif'],
+                        'headline': ['Alata', 'sans-serif'],
+                        'title': ['Instrument Sans', 'sans-serif'],
+                        'body': ['Instrument Sans', 'sans-serif'],
+                        'label': ['Instrument Sans', 'sans-serif'],
+                        'code': ['Source Code Pro', 'monospace']
+                    },
+                    fontSize: {
+                        'headline-md': ['22px', { lineHeight: '28px' }],
+                        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+                        'body-md': ['14px', { lineHeight: '20px' }],
+                        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+                        'label-sm': ['12px', { lineHeight: '16px' }]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1;
+            overflow: hidden;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-[#FAF8FF] text-[#131B2E] font-body antialiased">
+
+<div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar"
+        class="hidden lg:flex w-64 shrink-0 bg-[#0B1326] text-[#EEF0FF] border-r border-[#222A3D] flex-col justify-between min-h-screen">
+
+        <div class="p-6 flex flex-col gap-8">
+
+            <!-- Logo -->
+            <a href="dashboard.html" class="flex items-center gap-2">
+
+                <div class="w-9 h-9 rounded-md bg-[#004AC6] flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-xl">code_blocks</span>
+                </div>
+
+                <div>
+                    <span class="font-headline text-lg block">JP-Lint</span>
+                    <span class="text-xs text-[#A3ABC4] block">Code Smell Analyzer</span>
+                </div>
+
+            </a>
+
+            <!-- Navigation -->
+            <nav class="flex flex-col gap-2">
+
+                <a href="dashboard.html"
+                    class="flex items-center gap-2 px-4 py-2 rounded text-[#A3ABC4] hover:bg-[#131B2E] hover:text-white">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="new-analysis.html"
+                    class="flex items-center gap-2 px-4 py-2 rounded text-[#A3ABC4] hover:bg-[#131B2E] hover:text-white">
+                    <span class="material-symbols-outlined">add_circle</span>
+                    <span>New Analysis</span>
+                </a>
+
+                <a href="analysis-history.html"
+                    class="flex items-center gap-2 px-4 py-2 rounded text-[#A3ABC4] hover:bg-[#131B2E] hover:text-white">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="analysis-report.html"
+                    class="flex items-center gap-2 px-4 py-2 rounded text-[#A3ABC4] hover:bg-[#131B2E] hover:text-white">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span>Reports</span>
+                </a>
+
+                <a href="ProfileSettings.html"
+                    aria-current="page"
+                    class="flex items-center gap-2 px-4 py-2 rounded bg-[#004AC6] text-white">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- Sidebar User -->
+        <div class="p-4 border-t border-[#222A3D]">
+
+            <a href="ProfileSettings.html"
+                class="flex items-center gap-2 p-2 rounded bg-[#131B2E]">
+
+                <div id="sidebar-avatar"
+                    class="w-9 h-9 rounded-full bg-[#712AE2] text-white flex items-center justify-center font-semibold shrink-0">
+                    U
+                </div>
+
+                <div class="min-w-0">
+                    <span id="sidebar-name"
+                        class="block truncate text-sm font-semibold">
+                        User
+                    </span>
+
+                    <span class="block text-xs text-[#A3ABC4]">
+                        Profile & Account
+                    </span>
+                </div>
+
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Top Header -->
+        <header class="sticky top-0 z-20 bg-white border-b border-[#C3C6D7] px-6 py-4 flex items-center justify-between gap-4">
+
+            <div class="flex items-center gap-4">
+
+                <button type="button"
+                    aria-label="Toggle navigation"
+                    onclick="document.getElementById('app-sidebar').classList.toggle('hidden');"
+                    class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-[#C3C6D7]">
+
+                    <span class="material-symbols-outlined">menu</span>
+
+                </button>
+
+                <h1 class="font-headline text-[22px]">
+                    Profile and Settings
+                </h1>
+
+            </div>
+
+            <button type="button"
+                id="logout-button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded border border-[#BA1A1A] text-[#BA1A1A] hover:bg-[#FFDAD6]">
+
+                <span class="material-symbols-outlined">logout</span>
+                <span>Sign Out</span>
+
+            </button>
+
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 max-w-4xl w-full mx-auto flex flex-col gap-6">
+
+            <!-- Profile Identity Card -->
+            <section class="bg-white border border-[#C3C6D7] rounded-xl p-8 flex flex-wrap items-center justify-between gap-4">
+
+                <div class="flex items-center gap-4">
+
+                    <div id="profile-avatar"
+                        class="w-16 h-16 rounded-full bg-[#712AE2] text-white flex items-center justify-center text-2xl font-headline shrink-0">
+                        U
+                    </div>
+
+                    <div>
+
+                        <h2 id="profile-name" class="font-headline text-[22px]">
+                            User
+                        </h2>
+
+                        <p id="profile-email" class="text-sm text-[#434655] mt-1">
+                            Email not available
+                        </p>
+
+                        <p class="text-sm text-[#434655] mt-1">
+                            JP-Lint Project Account
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-[#EAEDFF] text-[#004AC6] text-xs font-semibold">
+                    Lead Developer
+                </span>
+
+            </section>
+
+            <!-- Analyzer Preferences -->
+            <form id="settings-form"
+                class="bg-white border border-[#C3C6D7] rounded-xl p-8 flex flex-col gap-6">
+
+                <header>
+                    <h2 class="font-title text-lg font-semibold">
+                        Analyzer Preferences
+                    </h2>
+
+                    <p class="text-sm text-[#434655] mt-1">
+                        Configure default language and code smell detection settings.
+                    </p>
+                </header>
+
+                <!-- Language and Threshold -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <label class="flex flex-col gap-2">
+
+                        <span class="text-xs font-semibold">
+                            Default Language
+                        </span>
+
+                        <select id="default-language"
+                            class="rounded-lg border border-[#C3C6D7] bg-white px-4 py-3 text-sm focus:border-[#004AC6] focus:ring-1 focus:ring-[#004AC6]">
+
+                            <option value="Java">Java</option>
+                            <option value="Python">Python</option>
+                            <option value="Both">Both (Java + Python)</option>
+
+                        </select>
+
+                    </label>
+
+                    <label class="flex flex-col gap-2">
+
+                        <span class="text-xs font-semibold">
+                            Long Method Threshold (Lines)
+                        </span>
+
+                        <input id="long-method-threshold"
+                            type="number"
+                            min="1"
+                            max="1000"
+                            value="45"
+                            class="rounded-lg border border-[#C3C6D7] bg-white px-4 py-3 text-sm font-mono focus:border-[#004AC6] focus:ring-1 focus:ring-[#004AC6]">
+
+                    </label>
+
+                </div>
+
+                <!-- Auto Refactoring -->
+                <div class="flex flex-col gap-3 pt-4 border-t border-[#C3C6D7]">
+
+                    <label class="flex items-center justify-between gap-4 cursor-pointer">
+
+                        <div>
+
+                            <span class="text-base font-semibold block">
+                                Enable Deterministic Auto-Refactoring
+                            </span>
+
+                            <span class="text-sm text-[#434655] block mt-1">
+                                Allow automatic refactoring for supported code smells when safe.
+                            </span>
+
+                        </div>
+
+                        <input id="auto-refactoring"
+                            type="checkbox"
+                            checked
+                            class="rounded border-[#C3C6D7] text-[#004AC6] focus:ring-[#004AC6]">
+
+                    </label>
+
+                </div>
+
+                <!-- Save Message -->
+                <div id="save-toast"
+                    class="hidden rounded-lg border border-[#15803D] bg-[#DCFCE7] px-4 py-3 text-sm text-[#14532D]">
+
+                    Preferences saved successfully!
+
+                </div>
+
+                <!-- Save Button -->
+                <footer class="flex justify-end pt-2">
+
+                    <button type="submit"
+                        class="px-6 py-3 rounded-lg bg-[#004AC6] text-white font-semibold hover:bg-[#2563EB] transition-colors">
+
+                        Save Preferences
+
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="js/profile-settings.js"></script>
+
+</body>
+</html>
