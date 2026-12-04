@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Analysis Results | JP-Lint</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -122,7 +123,9 @@
         </div>
 
         <div class="p-5 border-t border-[#222A3D]">
+
             <div class="flex items-center gap-3">
+
                 <div id="user-avatar"
                     class="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center font-semibold">
                     U
@@ -132,12 +135,14 @@
                     <span id="sidebar-user" class="block font-semibold truncate">User</span>
                     <span class="text-xs text-[#A3ABC4]">Profile & Account</span>
                 </div>
+
             </div>
 
             <button id="logout-button"
                 class="mt-4 text-sm text-[#A3ABC4] hover:text-white">
                 Logout
             </button>
+
         </div>
 
     </aside>
@@ -160,7 +165,7 @@
 
                     <p class="text-xs text-gray-500">
                         Project: <span id="project-name">Sample Project</span>
-                        · <span id="files-scanned">3</span> files scanned
+                        · <span id="files-scanned">0</span> files scanned
                     </p>
                 </div>
 
@@ -171,6 +176,7 @@
 
                 <span class="material-symbols-outlined text-lg">summarize</span>
                 View Analysis Report
+
             </button>
 
         </header>
@@ -185,30 +191,33 @@
 
                     <div>
                         <p class="text-sm text-gray-500">Total Detected Smells</p>
-                        <h2 id="total-smells" class="text-3xl font-display mt-2">6</h2>
+                        <h2 id="total-smells" class="text-3xl font-display mt-2">0</h2>
                     </div>
 
                     <span class="material-symbols-outlined text-red-600 text-3xl">bug_report</span>
+
                 </div>
 
                 <div class="bg-white border border-gray-200 rounded-xl p-5 flex justify-between items-center">
 
                     <div>
                         <p class="text-sm text-gray-500">Automatic Refactoring</p>
-                        <h2 id="automatic-count" class="text-3xl text-blue-700 font-display mt-2">3</h2>
+                        <h2 id="automatic-count" class="text-3xl text-blue-700 font-display mt-2">0</h2>
                     </div>
 
                     <span class="material-symbols-outlined text-blue-700 text-3xl">auto_fix_high</span>
+
                 </div>
 
                 <div class="bg-white border border-gray-200 rounded-xl p-5 flex justify-between items-center">
 
                     <div>
                         <p class="text-sm text-gray-500">Suggestion-Only Smells</p>
-                        <h2 id="suggestion-count" class="text-3xl text-purple-700 font-display mt-2">3</h2>
+                        <h2 id="suggestion-count" class="text-3xl text-purple-700 font-display mt-2">0</h2>
                     </div>
 
                     <span class="material-symbols-outlined text-purple-700 text-3xl">lightbulb</span>
+
                 </div>
 
             </section>
@@ -221,15 +230,15 @@
                     <div class="flex flex-wrap gap-2">
 
                         <button class="filter-btn active-filter" data-filter="all">
-                            All (6)
+                            All (0)
                         </button>
 
                         <button class="filter-btn" data-filter="automatic">
-                            Automatic (3)
+                            Automatic (0)
                         </button>
 
                         <button class="filter-btn" data-filter="suggestion">
-                            Suggestion-Only (3)
+                            Suggestion-Only (0)
                         </button>
 
                     </div>
@@ -245,101 +254,35 @@
                     <table class="w-full text-left">
 
                         <thead class="bg-gray-50 border-b">
+
                             <tr>
                                 <th class="px-5 py-4 text-xs text-gray-500">Smell Name</th>
-                                <th class="px-5 py-4 text-xs text-gray-500">File</th>
-                                <th class="px-5 py-4 text-xs text-gray-500">Line</th>
+                                <th class="px-5 py-4 text-xs text-gray-500">Path</th>
+                                <th class="px-5 py-4 text-xs text-gray-500">Language</th>
+                                <th class="px-5 py-4 text-xs text-gray-500">Line No.</th>
                                 <th class="px-5 py-4 text-xs text-gray-500">Severity</th>
                                 <th class="px-5 py-4 text-xs text-gray-500">Refactoring Type</th>
                                 <th class="px-5 py-4 text-xs text-gray-500 text-right">Actions</th>
                             </tr>
+
                         </thead>
 
                         <tbody id="results-table" class="divide-y">
-
-                            <tr data-type="automatic" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">Redundant Local Variable</td>
-                                <td class="px-5 py-5 text-xs font-mono">InvoiceCalculator.java</td>
-                                <td class="px-5 py-5">68</td>
-                                <td class="px-5 py-5"><span class="severity medium">Medium</span></td>
-                                <td class="px-5 py-5"><span class="automatic-badge">Automatic</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="action-button">Auto-Refactor</button>
-                                </td>
-                            </tr>
-
-                            <tr data-type="suggestion" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">Long Method</td>
-                                <td class="px-5 py-5 text-xs font-mono">OrderProcessor.java</td>
-                                <td class="px-5 py-5">112</td>
-                                <td class="px-5 py-5"><span class="severity high">High</span></td>
-                                <td class="px-5 py-5"><span class="suggestion-badge">Suggestion-Only</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="suggestion-button">View Suggestion</button>
-                                </td>
-                            </tr>
-
-                            <tr data-type="automatic" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">Unused Import</td>
-                                <td class="px-5 py-5 text-xs font-mono">OrderProcessor.java</td>
-                                <td class="px-5 py-5">14</td>
-                                <td class="px-5 py-5"><span class="severity low">Low</span></td>
-                                <td class="px-5 py-5"><span class="automatic-badge">Automatic</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="action-button">Auto-Refactor</button>
-                                </td>
-                            </tr>
-
-                            <tr data-type="suggestion" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">God Class / Large Class</td>
-                                <td class="px-5 py-5 text-xs font-mono">data_pipeline.py</td>
-                                <td class="px-5 py-5">24</td>
-                                <td class="px-5 py-5"><span class="severity high">High</span></td>
-                                <td class="px-5 py-5"><span class="suggestion-badge">Suggestion-Only</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="suggestion-button">View Suggestion</button>
-                                </td>
-                            </tr>
-
-                            <tr data-type="automatic" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">Magic Number Literal</td>
-                                <td class="px-5 py-5 text-xs font-mono">InvoiceCalculator.java</td>
-                                <td class="px-5 py-5">94</td>
-                                <td class="px-5 py-5"><span class="severity medium">Medium</span></td>
-                                <td class="px-5 py-5"><span class="automatic-badge">Automatic</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="action-button">Auto-Refactor</button>
-                                </td>
-                            </tr>
-
-                            <tr data-type="suggestion" class="smell-row hover:bg-gray-50">
-                                <td class="px-5 py-5 font-semibold">Duplicate Conditional Branch</td>
-                                <td class="px-5 py-5 text-xs font-mono">data_pipeline.py</td>
-                                <td class="px-5 py-5">148</td>
-                                <td class="px-5 py-5"><span class="severity medium">Medium</span></td>
-                                <td class="px-5 py-5"><span class="suggestion-badge">Suggestion-Only</span></td>
-                                <td class="px-5 py-5 text-right">
-                                    <button class="details-button">Details</button>
-                                    <button class="suggestion-button">View Suggestion</button>
-                                </td>
-                            </tr>
-
                         </tbody>
 
                     </table>
+
                 </div>
 
             </section>
 
         </main>
+
     </div>
+
 </div>
 
 <script src="js/analysis-results.js"></script>
+
 </body>
 </html>

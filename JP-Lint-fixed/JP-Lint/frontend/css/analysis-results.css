@@ -8,6 +8,9 @@ body {
     font-family: "Instrument Sans", sans-serif;
 }
 
+
+/* Filter Buttons */
+
 .filter-btn {
     padding: 8px 16px;
     border-radius: 30px;
@@ -26,6 +29,9 @@ body {
     background: #004ac6;
     color: white;
 }
+
+
+/* Severity Badges */
 
 .severity {
     display: inline-block;
@@ -50,6 +56,9 @@ body {
     color: #374151;
 }
 
+
+/* Refactoring Badges */
+
 .automatic-badge,
 .suggestion-badge {
     display: inline-block;
@@ -68,6 +77,9 @@ body {
     background: #ede9fe;
     color: #712ae2;
 }
+
+
+/* Action Buttons */
 
 .details-button,
 .action-button,
@@ -90,8 +102,45 @@ body {
     color: #712ae2;
 }
 
+
+/* Path Column */
+
+#results-table td:nth-child(2) {
+    min-width: 180px;
+    max-width: 360px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Language Column */
+
+#results-table td:nth-child(3) {
+    min-width: 100px;
+}
+
+
+/* Table */
+
+#results-table tr {
+    border-bottom: 1px solid #eeeeee;
+}
+
+#results-table tr:hover {
+    background: #f9fafb;
+}
+
+
+/* Mobile Responsive */
+
 @media (max-width: 768px) {
+
     main {
         padding: 15px !important;
     }
+
+    .filter-btn {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
 }

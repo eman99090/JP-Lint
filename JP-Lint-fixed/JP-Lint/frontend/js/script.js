@@ -28,7 +28,7 @@ document.getElementById("show-login").addEventListener("click", (e) => {
     message.textContent = "";
 });
 
-// SIGNUP: Connect to Flask backend
+// SIGNUP
 document.getElementById("signup").addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -75,7 +75,7 @@ document.getElementById("signup").addEventListener("submit", async (e) => {
     }
 });
 
-// LOGIN: Connect to Flask backend
+// LOGIN
 document.getElementById("login").addEventListener("submit", async (e) => {
     e.preventDefault();
 
@@ -98,8 +98,11 @@ document.getElementById("login").addEventListener("submit", async (e) => {
         message.textContent = data.message;
 
         if (response.ok) {
-            // Save logged-in user's name
+
+            // Save logged-in user's information
             sessionStorage.setItem("jpLintUser", data.name);
+            sessionStorage.setItem("jpLintUserId", data.userId);
+            sessionStorage.setItem("jpLintEmail", data.email);
 
             // Redirect to Dashboard
             window.location.href = "dashboard.html";
